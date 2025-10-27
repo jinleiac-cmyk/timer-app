@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="一个简洁美观的计时报数应用，支持语音播报和鼓励话语">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="计时报数">
+    <title>计时报数</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🗣️ 计时报数</h1>
+            
+            <div class="time-selector">
+                <label>选择时长：</label>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-minutes="1">1分钟</button>
+                    <button class="preset-btn" data-minutes="2">2分钟</button>
+                    <button class="preset-btn" data-minutes="3">3分钟</button>
+                    <button class="preset-btn" id="other-btn">其他</button>
+                </div>
+                <div id="custom-time-wrapper" class="custom-time-wrapper" style="display: none;">
+                    <input type="number" id="custom-duration" placeholder="分钟" min="1" max="60">
+                    <span>分钟</span>
+                </div>
+            </div>
+            
+            <div class="language-selector">
+                <label>播报语言：</label>
+                <div class="language-buttons">
+                    <button class="lang-btn active" data-lang="zh">中文</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+            </div>
+            
+            <div class="display">
+                <div class="time-remaining">
+                    <span id="remaining-time">0</span>
+                    <span class="unit">秒</span>
+                </div>
+                <div class="current-number">
+                    计数：<span id="current-number">0</span>
+                    <span class="note">（每2秒播报）</span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="start-btn" class="btn btn-primary">开始</button>
+                <button id="pause-btn" class="btn btn-secondary" disabled>暂停</button>
+                <button id="stop-btn" class="btn btn-danger" disabled>结束</button>
+            </div>
+            
+            <div class="status">
+                <p id="status-text">准备开始</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="sound-config.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker 注册成功:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker 注册失败:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+
